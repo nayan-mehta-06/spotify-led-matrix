@@ -2,9 +2,17 @@ import os
 from dotenv import load_dotenv
 import requests
 import time
+from rgbmatrix import RGBMatrix, RGBMatrixOptions
 
 from authorization import first_time_login
 from get_song_img import get_current_song_img
+
+options = RGBMatrixOptions()
+options.hardware_mapping = 'adafruit-hat'
+
+options.rows = 64
+options.cols = 64
+matrix = RGBMatrix(options = options)
 
 load_dotenv()
 
@@ -14,7 +22,7 @@ REDIRECT_URI = os.getenv("REDIRECT_URI")
 
 tokens = first_time_login(CLIENT_ID, CLIENT_SECRET, REDIRECT_URI)
 
-tick_interval = 0.2
+tick_interval = 0.5
 task_interval = 3.0
 
 last_task_time = time.perf_counter()
@@ -50,6 +58,12 @@ while True:
             print("new song")
             
             # send last_img to your LED matrix here
+            
+        for i in range(64):
+            for j in range(64):
+                matrix.SetPixel(i, j, last_img[i][j][0],
+                                    last_img[i][j][1],
+                                    last_img[i][j][2])
 
         elapsed = time.perf_counter() - loop_start
         sleep_time = max(0.0, tick_interval - elapsed)
