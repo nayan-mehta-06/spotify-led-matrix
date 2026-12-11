@@ -50,7 +50,9 @@ while True:
             continue
 
         if new_url == "nothing is playing":
-            time.sleep(INTERVAL)
+            elapsed = time.perf_counter() - loop_start
+            sleep_time = max(0.0, tick_interval - elapsed)
+            time.sleep(sleep_time)
             continue
 
         if new_url != last_url:
