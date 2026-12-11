@@ -8,6 +8,7 @@ from authorization import first_time_login
 from get_song_img import get_current_song_img
 
 options = RGBMatrixOptions()
+options.drop_privileges = False
 options.hardware_mapping = 'adafruit-hat'
 
 options.rows = 64
