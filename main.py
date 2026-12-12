@@ -39,8 +39,7 @@ POLL_INTERVAL = 1.0  # seconds between Spotify checks
 def show(arr):
     """Draw an image array on the matrix in one go, whatever its size."""
     global canvas
-    # transpose keeps the original [x][y] indexing; remove it if the art looks mirrored
-    img = Image.fromarray(np.asarray(arr, dtype=np.uint8).transpose(1, 0, 2)).convert("RGB")
+    img = Image.fromarray(np.asarray(arr, dtype=np.uint8)).convert("RGB")
     canvas.SetImage(img.resize((64, 64)))
     canvas = matrix.SwapOnVSync(canvas)
 
